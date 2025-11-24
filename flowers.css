@@ -1,0 +1,156 @@
+/* variables */
+:root{
+    --navy: #0b2545;      /* كحلي */
+    --accent: #08304f;    /* ظل كحلي أدكن */
+    --soft: #eef5ff;      /* خلفية فاتحة لكسر الحدة */
+    --white: #ffffff;
+    --muted: #9aa6b2;
+    --radius: 14px;
+  }
+  
+  /* خطوط وتهيئة عامة */
+  * { box-sizing: border-box; }
+  html,body{
+    height:100%;
+    margin:0;
+    padding:0;
+    font-family: "Tajawal", "Arial", sans-serif; /* استخدم Tajawal لو فعّلت Google Font */
+    background: linear-gradient(180deg, var(--soft) 0%, #f7fbff 100%);
+    color: var(--navy);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  
+  
+  .site-header{
+    background: linear-gradient(90deg, var(--navy), var(--accent));
+    color: var(--white);
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(11,37,69,0.18);
+    border-bottom-left-radius: var(--radius);
+    border-bottom-right-radius: var(--radius);
+    margin: 18px;
+  }
+  .site-header h1{
+    margin:0;
+    font-size: clamp(18px, 3.2vw, 32px);
+    font-weight:700;
+    letter-spacing: .2px;
+  }
+  .site-header .subtitle{
+    margin-top:8px;
+    opacity: .9;
+    font-weight:300;
+  }
+  
+  /* الحاوية الرئيسية */
+  .container{
+    max-width:1100px;
+    margin: 28px auto;
+    padding: 0 18px 40px;
+    
+  }
+  
+  /* شبكة البطاقات */
+  .product-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+  }
+  
+  /* بطاقة المنتج */
+  .product-card{
+    background: rgb(196, 211, 246);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 10px 28px rgba(9,30,58,0.08);
+    transition: transform .25s ease, box-shadow .25s ease;
+    overflow: hidden;
+    display:flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 380px;
+    text-align: right; /* مناسب للـ RTL */
+  }
+  
+  /* تأثير عند المرور */
+  .product-card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(9,30,58,0.12);
+  }
+  
+  /* عنوان المنتج */
+  .product-card h2{
+    margin: 6px 0 10px;
+    font-size: 1.15rem;
+    color: var(--navy);
+  }
+  
+  /* الصورة */
+  .product-card img{
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    max-height: 350px;
+    border-radius: 10px;
+    border: 3px solid rgba(8,48,79,0.06);
+    background: linear-gradient(180deg, #fff, #f2f7ff);
+    transition: transform .35s ease;
+  }
+  .product-card img:focus,
+  .product-card img:hover{
+    transform: scale(1.03);
+  }
+  
+  /* الوصف والنص */
+  .product-card p{
+    color: #274154;
+    line-height: 1.5;
+    margin: 12px 0 0;
+    flex-grow: 1;
+    font-size: .98rem;
+  }
+  
+  /* سعر المنتج */
+  .price{
+    margin-top: 14px;
+    font-weight: 700;
+    display:flex;
+    justify-content: flex-start; /* يظهر السعر على اليمين في RTL */
+    align-items: center;
+    gap: 8px;
+    color: var(--navy);
+  }
+  .price span{
+    background: linear-gradient(90deg, rgba(11,37,69,0.95), rgba(8,48,79,0.9));
+    color: var(--white);
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(8,48,79,0.12);
+  }
+
+  .price span:hover {
+    background: #0b2545;
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(8, 48, 79, 0.25);
+  }
+  
+  /* التذييل */
+  .site-footer{
+    text-align:center;
+    color: var(--muted);
+    font-size: .95rem;
+    padding: 20px;
+    margin-top: 18px;
+  }
+  
+  /* استجابة */
+  @media (max-width:600px){
+    .product-card{ min-height: 320px; padding:12px; }
+    .product-card img{ height: 180px; }
+    .site-header{ padding: 20px 14px; border-radius: 8px; margin: 12px; }
+  }
+  
